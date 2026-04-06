@@ -1,0 +1,19 @@
+riddhi_dbt:
+  outputs:
+    dev:
+      catalog: dbt_tutorial_dev
+      host: dbc-e13d7814-f11d.cloud.databricks.com
+      http_path: /sql/1.0/warehouses/54b9fd150f024214
+      schema: default
+      threads: 1
+      token: "{{ env_var('DBT_DATABRICKS_TOKEN_DEV') }}"
+      type: databricks
+    prod:
+      catalog: dbt_prod
+      host: dbc-e13d7814-f11d.cloud.databricks.com
+      http_path: /sql/1.0/warehouses/54b9fd150f024214
+      schema: default
+      threads: 1
+      token: "{{ env_var('DBT_DATABRICKS_TOKEN_PROD') }}"
+      type: databricks
+  target: dev
