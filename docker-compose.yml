@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  dbt-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DBT_DATABRICKS_TOKEN_DEV: ${DBT_DATABRICKS_TOKEN_DEV}
+      DBT_DATABRICKS_TOKEN_PROD: ${DBT_DATABRICKS_TOKEN_PROD}
+    volumes:
+      - ./DataAnalytics/riddhi_dbt:/app/DataAnalytics/riddhi_dbt
+      - ./DataAnalytics/logs:/app/DataAnalytics/logs
+    working_dir: /app/DataAnalytics/riddhi_dbt
+    command: dbt build --target dev
+    networks:
+      - dbt-network
+
+  dbt-prod:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DBT_DATABRICKS_TOKEN_DEV: ${DBT_DATABRICKS_TOKEN_DEV}
+      DBT_DATABRICKS_TOKEN_PROD: ${DBT_DATABRICKS_TOKEN_PROD}
+    volumes:
+      - ./DataAnalytics/riddhi_dbt:/app/DataAnalytics/riddhi_dbt
+      - ./DataAnalytics/logs:/app/DataAnalytics/logs
+    working_dir: /app/DataAnalytics/riddhi_dbt
+    command: dbt build --target prod
+    networks:
+      - dbt-network
+    profiles:
+      - production  # Only runs in specific profile
+
+  dbt-test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DBT_DATABRICKS_TOKEN_DEV: ${DBT_DATABRICKS_TOKEN_DEV}
+      DBT_DATABRICKS_TOKEN_PROD: ${DBT_DATABRICKS_TOKEN_PROD}
+    volumes:
+      - ./DataAnalytics/riddhi_dbt:/app/DataAnalytics/riddhi_dbt
+      - ./DataAnalytics/logs:/app/DataAnalytics/logs
+    working_dir: /app/DataAnalytics/riddhi_dbt
+    command: dbt test --target dev
+    networks:
+      - dbt-network
+
+networks:
+  dbt-network:
+    driver: bridge
